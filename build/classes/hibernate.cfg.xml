@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- ================= DATABASE CONNECTION ================= -->
+
+        <!-- MySQL Driver -->
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+
+        <!-- Database URL -->
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/digital_book_store
+        </property>
+
+        <!-- Username -->
+        <property name="hibernate.connection.username">
+            root
+        </property>
+
+        <!-- Password (CHANGE THIS) -->
+        <property name="hibernate.connection.password">
+        </property>
+
+        <!-- ================= HIBERNATE SETTINGS ================= -->
+
+        <!-- MySQL Dialect -->
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.MySQL8Dialect
+        </property>
+
+        <!-- Show SQL queries in console -->
+        <property name="hibernate.show_sql">true</property>
+
+        <!-- Format SQL -->
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Auto update tables (safe for project) -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- ================= ENTITY MAPPINGS ================= -->
+
+        <mapping class="com.bookstore.model.User"/>
+        <mapping class="com.bookstore.model.Book"/>
+        <mapping class="com.bookstore.model.Order"/>
+
+    </session-factory>
+</hibernate-configuration>

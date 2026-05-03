@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE struts PUBLIC
+ "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+ "http://struts.apache.org/dtds/struts-2.5.dtd">
+
+<struts>
+
+    <!-- Enable development mode (shows errors clearly) -->
+    <constant name="struts.devMode" value="true"/>
+
+    <package name="default" namespace="/" extends="struts-default">
+
+        <!-- ================= LOGIN ================= -->
+        <action name="login" class="com.bookstore.action.LoginAction">
+            <result name="success" type="redirectAction">books</result>
+            <result name="error">/jsp/login.jsp</result>
+        </action>
+
+        <!-- ================= REGISTER ================= -->
+        <action name="register" class="com.bookstore.action.RegisterAction">
+            <result name="success">/jsp/login.jsp</result>
+            <result name="error">/jsp/register.jsp</result>
+        </action>
+
+        <!-- ================= VIEW BOOKS (DASHBOARD) ================= -->
+        <action name="books" class="com.bookstore.action.BookAction">
+            <result name="success">/jsp/book-list.jsp</result>
+        </action>
+
+        <!-- ================= PURCHASE ================= -->
+        <action name="purchase" class="com.bookstore.action.PurchaseAction">
+            <result name="success">/jsp/purchase-success.jsp</result>
+            <result name="error">/jsp/book-list.jsp</result>
+        </action>
+
+        <!-- ================= DOWNLOAD ================= -->
+        <action name="download" class="com.bookstore.action.DownloadAction">
+            <result name="success" type="stream">
+                <param name="contentType">application/pdf</param>
+                <param name="inputName">fileInputStream</param>
+                <param name="contentDisposition">
+                    attachment;filename="book.pdf"
+                </param>
+            </result>
+            <result name="error">/jsp/book-list.jsp</result>
+        </action>
+
+        <!-- ================= ADMIN ADD BOOK ================= -->
+        <action name="addBook" class="com.bookstore.action.AddBookAction">
+            <result name="success">/admin/add-book.jsp</result>
+            <result name="error">/jsp/login.jsp</result>
+        </action>
+
+        <!-- ================= LOGOUT ================= -->
+        <action name="logout" class="com.bookstore.action.LogoutAction">
+            <result name="success">/jsp/login.jsp</result>
+        </action>
+
+    </package>
+
+</struts>
